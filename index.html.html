@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Love 💖🎂</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    font-family:"Poppins",sans-serif;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: radial-gradient(circle,#fff,#ffd1dc);
+    overflow:hidden;
+    transition:1.5s;
+}
+
+body.dark{
+    background: radial-gradient(circle,#1a0000,#000);
+}
+
+.card{
+    text-align:center;
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 20px 60px rgba(0,0,0,0.1);
+    transition:1s;
+}
+
+body.dark .card{ opacity:0; }
+
+h2{
+    font-family:"Cinzel",serif;
+}
+
+button{
+    font-family:"Poppins",sans-serif;
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(135deg,#ff4d88,#ff9bb8);
+    color:white;
+    cursor:pointer;
+    margin-top:10px;
+    transition:0.3s;
+}
+
+button:hover{ transform:scale(1.05); }
+
+/* QUIZ */
+#quizBox{
+    display:none;
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.9);
+    color:white;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:30;
+}
+
+#answers{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+    margin-top:15px;
+    max-width:500px;
+}
+
+/* envelope */
+.overlay{
+    display:none;
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.7);
+    justify-content:center;
+    align-items:center;
+    z-index:10;
+}
+
+.envelope{
+    width:380px;
+    height:240px;
+    background:linear-gradient(135deg,#fff,#ffe4ec);
+    border-radius:15px;
+    position:relative;
+    cursor:pointer;
+    overflow:hidden;
+}
+
+.flap{
+    position:absolute;
+    width:100%;
+    height:50%;
+    background:#ff6fa3;
+    clip-path: polygon(0 0,100% 0,50% 100%);
+    transform-origin:top;
+    transition:1s;
+}
+
+.letter{
+    position:absolute;
+    top:0;
+    left:15px;
+    right:15px;
+    bottom:15px;
+    background:white;
+    border-radius:12px;
+    padding:18px;
+    font-size:13px;
+    color:#444;
+    overflow:auto;
+    line-height:1.8;
+    transform:translateY(80%);
+    opacity:0;
+    transition:1s;
+}
+
+.label{
+    position:absolute;
+    bottom:10px;
+    width:100%;
+    text-align:center;
+    color:#ff4d88;
+}
+
+.open .flap{ transform:rotateX(-180deg); }
+.open .letter{ transform:translateY(0); opacity:1; }
+.open .label{ opacity:0; }
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>🎂 Happy Birthday My Love 💖</h2>
+    <button onclick="startMovie()">Let's Start 💖</button>
+</div>
+
+<!-- QUIZ -->
+<div id="quizBox">
+    <h2 id="quizText"></h2>
+    <div id="answers"></div>
+    <p id="quizMsg"></p>
+</div>
+
+<!-- ENVELOPE -->
+<div class="overlay" id="overlay">
+    <div class="envelope" id="env" onclick="openLetter()">
+        <div class="flap"></div>
+        <div class="letter" id="letter"></div>
+        <div class="label">OPEN MY HEART</div>
+    </div>
+</div>
+
+<script>
+
+/* 💌 LONG ROMANTIC LETTER */
+const text = `From: your secret person, Nono 👀💗
+
+To: My Love 🌍❤️
+
+Happy Birthday to the most special person in my life.
+
+Before you, I never understood what real peace felt like…
+but with you, everything became calmer, softer, and more meaningful.
+
+My life didn’t truly begin when I was born…
+it truly began on 20/8/2020, the moment I told you “I love you”.
+
+Since that day, you became my comfort, my home, and my safest place.
+
+I am proud of you in ways you may not even notice.
+Proud of your efforts… your heart… your way of trying even when things are hard.
+
+I see you trying, I see your dreams, and I believe in every single one of them.
+
+I will always support you, even in silence.
+I will always be proud of you, even from far away.
+And I will always love you in every version of your life.
+
+You are not just someone I love…
+you are someone I feel safe with.
+
+You are my peace when everything feels loud.
+You are my home when everything feels far.
+
+I hope this year brings you success, happiness, and everything your heart quietly wishes for.
+
+And no matter what happens…
+I will always be here, loving you quietly, deeply, endlessly.
+
+Happy Birthday my love 🤍🎂
+
+You are my heart’s safest place… and I will always be proud of you, always care for you, and always love you.`;
+
+/* QUIZ */
+let step = 0;
+
+const quiz = [
+    {
+        q:"Do you believe I love you? 💖",
+        options:["Yes ❤️","No 💔","Maybe 🤔"],
+        answer:0
+    },
+    {
+        q:"Who is more romantic? 🌹",
+        options:["Me 😎","You 💘","Both 💞"],
+        answer:2
+    },
+    {
+        q:"Who thinks about the other more? 🥺",
+        options:["Me 💭","You 💭","Equal 🤍"],
+        answer:2
+    },
+    {
+        q:"If I’m your comfort… what am I? 💖",
+        options:["Home 🏡","Love ❤️","Everything ✨"],
+        answer:2
+    },
+    {
+        q:"Final question… are you happy today? 🎂",
+        options:["Yes 😊","No 😒","Because of you 💖"],
+        answer:2
+    }
+];
+
+let i=0;
+let opened=false;
+
+/* START */
+function startMovie(){
+    document.body.classList.add("dark");
+    setTimeout(()=>{
+        document.getElementById("quizBox").style.display="flex";
+        loadQuiz();
+    },1000);
+}
+
+/* LOAD QUIZ */
+function loadQuiz(){
+
+    const q = quiz[step];
+
+    document.getElementById("quizText").innerText = q.q;
+
+    const answers = document.getElementById("answers");
+    answers.innerHTML="";
+
+    q.options.forEach((opt,index)=>{
+        const btn=document.createElement("button");
+        btn.innerText=opt;
+        btn.onclick=()=>check(index);
+        answers.appendChild(btn);
+    });
+}
+
+/* CHECK */
+function check(index){
+
+    const msg=document.getElementById("quizMsg");
+
+    if(index !== quiz[step].answer){
+        msg.innerText="هقتلك اختار الاختيار الصح 😒🔪👀";
+        setTimeout(()=>msg.innerText="",2000);
+        return;
+    }
+
+    msg.innerText="💖 correct!";
+
+    setTimeout(()=>{
+        msg.innerText="";
+        step++;
+
+        if(step < quiz.length){
+            loadQuiz();
+        }else{
+            document.getElementById("quizBox").style.display="none";
+            document.getElementById("overlay").style.display="flex";
+        }
+    },800);
+}
+
+/* OPEN LETTER */
+function openLetter(){
+
+    if(opened) return;
+    opened=true;
+
+    document.getElementById("env").classList.add("open");
+
+    typeWriter();
+}
+
+/* TYPEWRITER */
+function typeWriter(){
+
+    const el=document.getElementById("letter");
+
+    if(i < text.length){
+        el.innerHTML += text.charAt(i);
+        i++;
+
+        let delay=45;
+
+        if(text.charAt(i-1)==="." || text.charAt(i-1)===","){
+            delay=250;
+        }
+
+        setTimeout(typeWriter,delay);
+    }
+}
+
+</script>
+
+</body>
+</html>
